@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADMIN - JAGDAMBA TELECOM HYD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:linear-gradient(135deg,#0f172a,#1e40af);min-height:100vh;padding:16px}
+.box{max-width:560px;margin:10px auto;background:linear-gradient(180deg,#fff,#e2e8f0);border-radius:24px;padding:20px;box-shadow:0 10px 0 #334155,0 25px 45px #000}
+h1{text-align:center;font-size:26px;color:#0f172a;text-shadow:3px 3px 0 #cbd5e1}
+.sub{text-align:center;color:#dc2626;font-weight:900;letter-spacing:2px;margin:6px 0 16px}
+input,select{width:100%;padding:13px;border:2px solid #cbd5e1;border-radius:12px;font-size:16px;margin:6px 0;background:#fff}
+.btn{width:100%;border:none;color:#fff;font-weight:900;padding:15px;border-radius:15px;margin:8px 0;font-size:16px;background:linear-gradient(180deg,#60a5fa,#2563eb 55%,#1e40af);box-shadow:0 7px 0 #1e3a8a}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 #1e3a8a}
+.green{background:linear-gradient(180deg,#4ade80,#16a34a 55%,#166534);box-shadow:0 7px 0 #14532d}
+.red{background:linear-gradient(180deg,#f87171,#dc2626 55%,#991b1b);box-shadow:0 7px 0 #7f1d1d}
+.arow{display:grid;grid-template-columns:1fr 74px 60px 44px;gap:6px;align-items:center;background:#fff;padding:8px;border-radius:12px;margin:6px 0;font-size:12px;box-shadow:0 3px 8px #0002}
+.arow input{padding:8px;text-align:center;margin:0}
+.arow button{border:none;border-radius:9px;padding:11px 4px;color:#fff;font-weight:bold;background:#2563eb}
+h3{margin:14px 0 6px}
+</style></head><body>
+<div class="box">
+<h1>⚙️ ADMIN PANEL</h1>
+<div class="sub">JAGDAMBA TELECOM HYD</div>
+<div id="loginBox">
+<input id="apass" type="password" placeholder="Admin Password">
+<button class="btn" onclick="loginAdmin()">LOGIN</button>
+</div>
+<div id="workBox" style="display:none">
+<button class="btn green" onclick="seedAll()">⬆️ PEHLI BAAR: ALL MODELS SHEET ME UPLOAD</button>
+<button class="btn" onclick="loadSheet()">🔄 SHEET SE REFRESH</button>
+<h3>➕ Naya Model Add</h3>
+<select id="acat"><option>MC</option><option>MNP</option><option>MLT</option><option>KELAI</option><option>CURVE</option><option>SVC</option><option>YKGX</option><option>GX</option><option>DD</option></select>
+<input id="aname" placeholder="Model Name, jaise A5S MC👑">
+<input id="arate" type="number" placeholder="Rate, jaise 495">
+<button class="btn green" onclick="addItem()">ADD MODEL</button>
+<h3>✏️ Rate Change / Delete</h3>
+<input id="asearch" placeholder="🔍 Model Search..." oninput="adminList()">
+<div id="alist"></div>
+</div>
+</div>
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwfHipFh2GVy2OxLMB5thGAlwHejfT7u47tnieNYcnAh1oCYVytvqLL4x6XLkiAX92BwQ/exec";
+const RAW=`
+[MC]
+A1K CROWN👑-4.88|A5S MC👑-4.95|A52 MC👑-5.75|A57NEW MC👑-5.00|C3 MC👑-4.88|C20 MC👑-4.95|C21Y MC👑-4.95|C30 MC👑-4.95|C53 MC👑-5.12|C63 MC👑-5.15|C65 MC👑-5.95|C83 MC👑-6.00|rC71 MC👑-5.35|F9 MC👑-5.12|F11 MC👑-5.20|K1/XT TFTMC👑-5.90|K3 TFTMC👑-6.22|REALME3PRO MC👑-5.08|REALME9i(5G) MC👑-5.68|REALME9PRO MC👑-5.32|REALME12+ TFTMC👑-6.00|REALME15X MC👑-5.88|V11PRO TFTMC👑-5.85|Y02 MC👑-4.95|Y03 MC👑-5.00|Y04 MC👑-5.22|Y12 MC👑-5.15|Y19 MC👑-5.22|Y20 MC👑-5.08|Y30/Y50 MC👑-5.45|Y38/Y29 MC👑-5.95|Y83 MC👑-5.12|Y93 MC👑-4.88|Y100 TFTMC👑-5.68|Z1PRO MC👑-5.45|MIA1NEW MC👑-4.95|MIA3NEW MC👑-5.52|MINOTE7 MC👑-4.98|MINOTE8PRO MC👑-5.35|MINOTE9 MC👑-5.52|MINOTE9PRO MC👑-5.45|MINOTE10/11 TFTMC👑-5.60|MINOTE10T(5G)MC👑-5.68|MINOTE10PRO TFTMC👑-5.68|MI9A MC👑-4.88|MI9PRIME MC👑-5.12|MI9POWER MC👑-5.20|Mi10PRIME MC👑-5.68|MI10C MC👑-5.45|MI13C MC👑-5.15|MI14C MC👑-5.28|MI15A MC👑-5.85|POCOM4 MC👑-5.70|A02S MC👑-4.80|A06(5G)MC👑-5.12|A07(5G)MC👑-5.52|A10S MC👑-4.65|A12 MC👑-4.80|A14(5G)MC👑-5.12|A15 TFTMC👑-5.55|A16 TFTMC👑-5.55|A20 TFTMC👑-4.80|A20S MC👑-5.12|A21S MC👑-5.12|A23 MC👑-5.25|A30 TFTMC👑-5.58|A30S TFTMC👑-4.80|J4+ MC👑-4.72|KE5 MC👑-4.88|KG5 MC👑-4.98|X650 MC👑-4.88|X680 MC👑-5.28|X682 MC👑-5.55|X688 MC👑-5.35|X6515 MC👑-4.90|X6525 MC👑-5.22|X6831 MC👑-5.68|X6840 MC👑-5.75|X6882 MC👑-5.75|CE2 TFTMC👑-5.85|M-G14/G32 MC👑-5.85|A15 TFTCROWN👑-5.45|A20 TFTCROWN👑-4.78|A31 TFTCROWN👑-5.90
+[MNP]
+A37 MNP-4.80|C65 MNP-5.95|C83 MNP-6.00|C85PRO TFTMNP-8.80|F1S MNP-5.10|F17PRO TFTMNP-6.80|F29(5G)TFTMNP-6.95|GT2PRO TFTMNP-9.50|K3 TFTMNP-6.85|K12X TFTMNP-6.65|K12X OLEDMNP-15.70|NARZO50(5G)MNP-6.10|REALME6PRO MNP-6.70|REALME10PRO MNP-5.95|REALME10PRO+ TFTMNP-7.60|REALME12+ OLEDMNP-15.70|REALME14PRO TFTMNP-8.30|REALMEX3 MNP-6.90|RENO3PRO TFTMNP-7.00|RENO7PRO TFTMNP-7.30|RENO10XZOOM TFTMNP-7.85|RENO12 TFTMNP-8.25|S1 TFTMNP-5.90|V11PRO TFTMNP-6.50|V19 TFTMNP-6.80|V20PRO/V23 TFTMNP-6.90|V21(5G)OLEDMNP-17.80|V25PRO TFTMNP-8.25|V29 TFTMNP-8.25|V30 TFTMNP-8.25|Y29(5G)MNP-5.95|Y31D/T5X MNP-6.10|Y100 TFTMNP-5.75|Y100 OLEDWFMNP-19.40|Y200 OLEDMNP-15.60|Mi6A MNP-4.85|Mi11T TFTMNP-7.20|Mi15 MNP-6.25|MI15A MNP-6.50|MIA3OLD TFTMNP-6.50|MINOTE10 TFTMNP-5.62|MINOTE10T(5G)MNP-5.75|MINOTE10PRO TFTMNP(SUPER)-6.80|MINOTE10PRO OLEDMNP-15.60|MINOTE11 TFTMNP-6.75|MINOTE12 OLEDMNP-15.60|MINOTE12PRO TFTMNP-6.65|MINOTE13 TFTMNP-6.80|MINOTE15 TFTMNP-8.30|POCOF3(GT)TFTMNP-8.30|POCOX2 MNP-6.90|A8+ TFTMNP-5.85|A15 OLEDMNPNOFRAME-23.20|A16 TFTMNP-6.65|A22/A32 TFTMNP-6.65|A22(4G)OLEDWFMNP-18.70|A25 OLEDWFMNP-24.30|A30 TFTMNP-6.60|A31 TFTMNP-6.85|A32(5G)MNP-5.25|A34 TFTMNP-7.10|A36 TFTMNP-7.60|A36 OLEDNFMNP-15.90|A52 TFTMNP-6.95|A53 OLEDWFMNP-22.70|A54 TFTMNP-7.45|A71 TFTMNP-6.80|A71 OLEDWFMNP-16.60|A73 TFTMNP-6.95|F62 OLEDWFMNP-16.80|M14(5G)MNP-5.40|M30 OLEDMNP-17.10|M31S OLEDWFMNP-19.90|M51 OLEDWFMNP-16.60|M336 MNP-5.95|NOTE8 TFTWFMNP-11.00|S8 TFTMNP-12.20|S9 TFTMNP-12.10|S20FE TFTMNP-7.45|S25FE TFTMNP-8.70|IQ0012 TFTMNP-8.10|NXT MNP-5.00|PHONE3A TFTMNP-6.50|X626 MNP-5.25|X662 MNP-5.00|X666 MNP-5.85|X668 MNP-5.00|X675 MNP-5.80|X693 MNP-6.75|X6720 MNP-5.70|X6731 MNP-7.80|X6850 TFTMNP-8.25|X6871 MNP-6.50|X6886 MNP-8.00|X6896 MNP-7.15|A23PRO MNP-4.00|A27 MNP-5.25|1+6 TFTMNP-6.95|1+7 TFTMNP-6.50|1+7PRO TFTMNP-8.25|1+7T TFTMNP-6.95|1+8PRO TFTMNP-8.25|1+8T TFTMNP-7.50|1+13R TFTMNP-8.70|1+15R TFTMNP-9.80|1+CE2 TFTMNP-6.30|1+CE2 OLEDMNP-28.30|1+CE3 TFTMNP-6.95|1+CE5 TFTMNP-8.40|1+NORD TFTMNP-6.80|1+NORD3 TFTMNP-6.95|BLAZE MNP-5.55|BLAZE2(5G)MNP-5.90|BLAZE2PRO MNP-5.80|YUVA(5G)MNP-5.80|YUVASTAR MNP-5.80|YUVA2PRO MNP-5.55|YUVA3PRO MNP-5.80|IN1B MNP-5.45|IN1NOTE MNP-6.35|IN2B MNP-5.40|6S MNP-5.55|8+ MNP-5.90|NC01+ MNP-5.65|NC32 MNP-5.40|G10 MNP-6.00|G14 MNP-6.20|G32 MNP-5.75|G35 MNP-6.30|G52 MNP-6.95|G85 TFTMNP-7.95|GT17PROMAX MNP-7.30|T650 MNP-7.30|T700 MNP-7.30|V3PRO MNP-7.30|V3ULTRA MNP-7.35|IP XR MNP-10.30|IP 11PROMAX MNP-11.80|IP 13 MNP-12.80|IP 14 MNP-13.60|IP 15PLUS MNP-13.90|IP 15PROMAX MNP-17.80|IP 16PRO MNP-18.90|IP 17 MNP-18.90|IP 17PRO MNP-18.90|IP 17PROMAX MNP-18.90|IP X OLEDMNP-16.50|IP XSMAX OLEDMNP-22.00|IP 11PROMAX OLEDMNP-22.30|IP 12PRO OLEDMNP-23.00|IP 13PRO OLEDMNP-30.80|IP 13PROMAX OLEDMNP-29.70|IP 14 OLEDMNP-28.70|IP 14PRO OLEDMNP-33.20|IP 14PROMAX OLEDMNP-30.30|IP 15 OLEDMNP-32.40|IP 15PRO OLEDMNP-33.20|IP 15PROMAX OLEDMNP-32.90|IP 16 OLEDMNP-35.10|IP 16PROMAX OLEDMNP-45.40|IP 17PROMAX OLEDMNP-41.30
+[MLT]
+C3 MLT-4.85|C20 MLT-4.92|C53 MLT-5.10|Y03 MLT-4.95|Y04/Y05 MLT-5.18|Y20/Y22 MLT-5.00|Y93 MLT-4.85|MIA1NEW MLT-4.92|MIA3NEW MLT-5.48|MIA5NEW MLT-5.28|MI9A MLT-4.85|MI9PRIME MLT-5.08|MI9POWER MLT-5.15|MI10C MLT-5.40|MI10PRIME MLT-5.65|MI13C MLT-5.10|MI14C MLT-5.25|X6515 MLT-4.88
+[KELAI]
+A57NEW KELAI-4.82|C3 KELAI-4.60|C63 KELAI-4.80|C65 KELAI-5.40|RC71 KELAI-5.22|Y03 KELAI-4.95|Y04/Y05 KELAI-4.98|Y12 KELAI-4.90|MI9POWER KELAI-4.60|MI13C KELAI-4.92|MI14C KELAI-5.08|MIA3NEW KELAI-4.85|MIA5 KELAI-5.22|MINOTE12 KELAI-5.52|A14(5G)KELAI-4.88|A15 TFTKELAI-5.20|A23/M336 KELAI-4.88|A30/A50 KELAI-5.15|A51 KELAI-5.50|X6720 KELAI-5.45
+[CURVE]
+RENO5PRO OLED CURVE-28.10|RENO8T(SUPER)OLED CURVE-19.50|RENO12 OLED CURVE-20.30|RENO15 OLED CURVE-24.10|MINOTE13 OLED CURVE-19.00|MINOTE15 OLED CURVE-21.00|IQNEO9 OLED CURVE-22.20|X6710 OLED CURVE-18.50|1+CE3 OLED CURVE-18.50|1+NORD4 OLED CURVE-20.60|1+8 OLED CURVE-28.30|1+12R OLED CURVE-24.30|EDGE40 OLED CURVE-20.10|EDGE60 OLED CURVE-20.60|G86 OLED CURVE-20.10|PIXEL6PRO OLED CURVE-21.90|PIXEL7 OLED CURVE-23.80|PIXEL7A OLEDWF CURVE-33.00
+[SVC]
+A5S M-SVC-5.20|C21Y M-SVC-5.20|C30S M-SVC-5.20|C35 M-SVC-5.20|F11 M-SVC-5.40|REALME3PRO M-SVC-5.30|REALME8i M-SVC-6.10|REALME12 M-SVC-6.00|Y02 M-SVC-5.20|Y21 M-SVC-5.40|Y35 M-SVC-5.60|Y83 M-SVC-5.20|Mi8A M-SVC-5.30|Mi12C M-SVC-5.70|MIA3NEW M-SVC-5.70|MINOTE9 M-SVC-5.70|MINOTE10(5G)M-SVC-5.60|POCOM4 M-SVC-5.80
+[YKGX]
+X YKGX INCELL-7.50|XR YKGX INCELL-7.80|XS YKGX INCELL-7.50|XSMAXX YKGX INCELL-8.50|11PRO YKGX INCELL-8.50|11PROMAX YKGX INCELL-9.00|12 YKGX INCELL-8.90|12PROMAX YKGX INCELL-9.80|13 YKGX INCELL-9.10|13PROMAX YKGX INCELL-11.90|14 YKGX INCELL-9.60|14PROMAX YKGX INCELL-12.00|15 YKGX INCELL-10.90|15PROMAX YKGX INCELL-13.00|16 YKGX INCELL-12.50|16E YKGX INCELL-10.80|16PRO YKGX INCELL-21.30|16ROMAX YKGX INCELL-21.00
+[GX]
+X GX-16.40|XR GX-7.90|XSMAX GX-23.00|11PROMAX GX-24.80|13PROMAX GX-28.30|14PRO GX-27.20|15PRO GX-27.20|16PROMAX GX-37.00
+[DD]
+XSMAXX DD OLED-22.00|11PROMAX DD OLED-22.30|15PRO DD OLED-33.10
+`;
+let items=[],cat="ALL",adminPass="";
+RAW.split("\n").forEach(line=>{line=line.trim();if(!line)return;if(line.startsWith("[")){cat=line.replace(/[\[\]]/g,"");return;}
+line.split("|").forEach(p=>{let m=p.trim().match(/^(.*?)-(\d+\.\d{2})$/);if(m)items.push({name:m[1].trim(),rate:Math.round(parseFloat(m[2])*100),cat});});});
+async function loadSheet(){try{let r=await fetch(SCRIPT_URL),d=await r.json();if(d.length)items=d;adminList();}catch(e){adminList();}}
+function loginAdmin(){adminPass=apass.value;if(!adminPass)return alert("Password dalo");loginBox.style.display="none";workBox.style.display="block";loadSheet();}
+async function postAdmin(d){d.pass=adminPass;let r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)});return await r.json();}
+async function seedAll(){if(!confirm("All models Sheet me upload karu?"))return;let r=await postAdmin({action:"seed",items});alert(r.ok?"✅ All Models Upload Ho Gaye":"❌ "+r.msg);}
+async function addItem(){let d={action:"add",cat:acat.value,name:aname.value.trim(),rate:Number(arate.value)};if(!d.name||!d.rate)return alert("Model aur Rate dalo");let r=await postAdmin(d);if(r.ok){items.push(d);adminList();alert("✅ Model Add Ho Gaya");}else alert("❌ "+r.msg);}
+function adminList(){let q=(asearch.value||"").toLowerCase();alist.innerHTML=items.filter(i=>i.name.toLowerCase().includes(q)).slice(0,60).map(i=>`<div class="arow"><b>${i.name}</b><input id="r_${CSS.escape(i.name)}" type="number" value="${i.rate}"><button onclick="updItem('${i.name}')">SAVE</button><button style="background:#dc2626" onclick="delItem('${i.name}')">🗑️</button></div>`).join("");}
+async function updItem(n){let rate=Number(document.getElementById("r_"+CSS.escape(n)).value);let r=await postAdmin({action:"update",name:n,rate});if(r.ok){items.find(i=>i.name==n).rate=rate;alert("✅ Rate Update Ho Gaya");}else alert("❌ "+r.msg);}
+async function delItem(n){if(!confirm(n+" delete karu?"))return;let r=await postAdmin({action:"delete",name:n});if(r.ok){items=items.filter(i=>i.name!=n);adminList();alert("✅ Delete Ho Gaya");}else alert("❌ "+r.msg);}
+</script></body></html>
